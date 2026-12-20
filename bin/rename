@@ -1,0 +1,122 @@
+#!/usr/bin/env ruby
+# Gives a project created from this template its own name.
+#
+#   make rename name=billing_api   (runs in Docker)
+#   bin/rename billing_api         (needs Ruby on your machine)
+#
+# Replaces, in every text file of the project:
+#   the Ruby module name  -> BillingApi
+#   the snake_case name   -> billing_api (Kamal service, image and volumes)
+#   the database names    -> billing_api_development, billing_api_test
+#
+# Then:
+#   - turns README.md into the project's README: removes the blocks between
+#     <!-- template-only:start --> and <!-- template-only:end -->, and uncovers the text inside
+#     <!-- project-only:start ... project-only:end -->
+#   - deletes LICENSE, the template's own license, so a project doesn't inherit it by accident
+#   - unless config/master.key already exists, replaces the template's encrypted credentials with
+#     new ones and creates their key in config/master.key, so each project has its own secrets.
+
+require "find"
+
+APP_ROOT = File.expand_path("..", __dir__)
+SELF = File.expand_path(__FILE__)
+SKIP_DIRS = %w[ .bundle .git coverage log node_modules storage tmp vendor ].freeze
+
+name = ARGV.first.to_s
+
+unless name.match?(/\A[a-z][a-z0-9]*(_[a-z0-9]+)*\z/)
+  abort <<~USAGE
+    Usage: bin/rename NEW_NAME
+
+    NEW_NAME must be snake_case, for example: bin/rename billing_api
+  USAGE
+end
+
+module_name = name.split("_").map(&:capitalize).join
+
+replacements = {
+  "RailsApiTemplate" => module_name,
+  "rails_api_template" => name,
+  /\bapi_(development|test)\b/ => "#{name}_\\1"
+}
+
+changed = []
+
+Find.find(APP_ROOT) do |path|
+  if File.directory?(path)
+    Find.prune if path != APP_ROOT && SKIP_DIRS.include?(File.basename(path))
+    next
+  end
+  next if path == SELF || File.symlink?(path)
+
+  content = File.binread(path)
+  next if content.include?("\0")
+
+  content.force_encoding(Encoding::UTF_8)
+  next unless content.valid_encoding?
+
+  updated = replacements.reduce(content) { |text, (pattern, replacement)| text.gsub(pattern, replacement) }
+  next if updated == content
+
+  File.write(path, updated)
+  changed << path.delete_prefix("#{APP_ROOT}/")
+end
+
+if changed.empty?
+  puts "Nothing to rename: the template's name was not found."
+  exit
+end
+
+readme = File.join(APP_ROOT, "README.md")
+
+if File.exist?(readme)
+  text = File.read(readme)
+  project_readme = text
+    .gsub(/^<!-- template-only:start -->\n.*?^<!-- template-only:end -->\n/m, "")
+    .gsub(/^<!-- project-only:start\n(.*?)^project-only:end -->\n/m, '\1')
+    .gsub(/\n{3,}/, "\n\n")
+    .sub(/\A\n+/, "")
+    .sub(/\n+\z/, "\n")
+
+  if project_readme != text
+    File.write(readme, project_readme)
+    changed |= [ "README.md" ]
+  end
+end
+
+puts "Renamed the app to #{module_name} (#{name}) in:"
+changed.sort.each { |file| puts "  #{file}" }
+
+license = File.join(APP_ROOT, "LICENSE")
+
+if File.exist?(license)
+  File.delete(license)
+  puts "\nDeleted LICENSE, the template's license. Add the project's own license if it needs one."
+end
+
+master_key = File.join(APP_ROOT, "config/master.key")
+credentials = File.join(APP_ROOT, "config/credentials.yml.enc")
+
+if File.exist?(master_key)
+  puts "\nKept the existing credentials: config/master.key already exists."
+else
+  File.delete(credentials) if File.exist?(credentials)
+  Dir.chdir(APP_ROOT) do
+    system({ "EDITOR" => "true" }, "bin/rails", "credentials:edit", out: File::NULL, exception: true)
+  end
+  puts <<~CREDENTIALS
+
+    Created new credentials in config/credentials.yml.enc, encrypted with config/master.key.
+    The key is git-ignored: store it somewhere safe, such as a password manager. Production
+    reads it from RAILS_MASTER_KEY.
+  CREDENTIALS
+end
+
+puts <<~NEXT
+
+  Next steps:
+    1. make setup && make setup-test && make check
+    2. Describe the project at the top of README.md
+    3. Delete bin/rename and the rename target in the Makefile, then commit
+NEXT

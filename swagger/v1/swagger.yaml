@@ -1,0 +1,63 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths: {}
+components:
+  schemas:
+    error:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - error
+          nullable: false
+        code:
+          type: string
+          description: Machine readable error code, e.g. validation_failed, not_found,
+            conflict
+          nullable: false
+        message:
+          type: string
+          description: Human readable summary of the error
+          nullable: false
+        errors:
+          type: array
+          description: Field level errors, empty when the error is not tied to specific
+            attributes
+          nullable: false
+          items:
+            type: object
+            properties:
+              attribute:
+                type: string
+                description: Request field the error refers to, e.g. name or address.city
+                nullable: false
+              code:
+                type: string
+                description: Validation error type, e.g. blank, taken, invalid
+                nullable: false
+              message:
+                type: string
+                description: Full error message for the field
+                nullable: false
+            required:
+            - attribute
+            - code
+            - message
+            additionalProperties: false
+      required:
+      - type
+      - code
+      - message
+      - errors
+      additionalProperties: false
+  securitySchemes:
+    bearer_auth:
+      type: http
+      scheme: bearer
+servers:
+- url: http://localhost:3000
+  description: Development
