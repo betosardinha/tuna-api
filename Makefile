@@ -81,9 +81,3 @@ check:
 .PHONY: swagger
 swagger:
 	$(COMPOSE) run --rm -e RAILS_ENV=test -e COVERAGE=false -e ADDITIONAL_RSPEC_OPTS="--require swagger_helper" api bundle exec rails rswag:specs:swaggerize
-
-# Template
-
-.PHONY: rename
-rename:
-	$(COMPOSE) run --rm --no-deps api bin/rename $(name)

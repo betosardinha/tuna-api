@@ -1,18 +1,6 @@
-<!-- template-only:start -->
-# Rails API Template
-
-A starting point for API-only Rails apps, with testing, linting, security checks, CI and a Docker
-development setup already configured.
-
-This README is also the README of every project made from the template. When a project is renamed,
-`bin/rename` removes the parts about the template (between `template-only` comments) and uncovers
-the project's title (in the `project-only` comment below).
-<!-- template-only:end -->
-<!-- project-only:start
-# rails_api_template
+# tuna_api
 
 Describe what this API does, who calls it, and where it runs.
-project-only:end -->
 
 ## Stack
 
@@ -33,42 +21,6 @@ project-only:end -->
 Active Storage, Action Mailbox and Action Text are not loaded. To add file uploads, uncomment
 `active_storage/engine` in `config/application.rb` and run `bin/rails active_storage:install`.
 
-<!-- template-only:start -->
-## Starting a new project
-
-1. **Create the repository.** On GitHub, mark this repository as a template once
-   (Settings → General → Template repository), then use **Use this template** for each new project.
-   Without GitHub, copy the folder and start a fresh history with `rm -rf .git && git init`.
-
-2. **Build the dev image and rename the app.** Use a snake_case name:
-
-   ```sh
-   make build
-   make rename name=billing_api
-   ```
-
-   This replaces the template's name with yours, such as the Ruby module (`BillingApi`) and the
-   database names, and lists every file it changed. It also:
-
-   - replaces the template's encrypted credentials, which nobody outside the template can read,
-     with new ones for the project. Their key is in `config/master.key` (git-ignored): store it
-     somewhere safe, such as a password manager. Production reads it from `RAILS_MASTER_KEY`.
-   - turns this README into the project's README, without this section.
-   - deletes `LICENSE`, the template's MIT license, so the project doesn't inherit it. Add the
-     project's own license if it needs one.
-
-3. **Finish up.** The rename prints these steps too, since this section is gone afterwards:
-
-   ```sh
-   make setup
-   make setup-test
-   make check
-   ```
-
-   Then describe the project at the top of `README.md`, delete `bin/rename` and the `rename` target
-   in the `Makefile`, and commit.
-
-<!-- template-only:end -->
 ## Getting started
 
 You only need Docker installed.
@@ -225,8 +177,6 @@ runs `bin/rails db:prepare` when the server starts, which sets up or migrates al
 Background jobs run inside the Puma process (`SOLID_QUEUE_IN_PUMA`); when load grows, move them to
 the `job` server role in `config/deploy.yml`.
 
-<!-- template-only:start -->
 ## License
 
-The template is released under the [MIT License](LICENSE).
-<!-- template-only:end -->
+This project is released under the [MIT License](LICENSE).

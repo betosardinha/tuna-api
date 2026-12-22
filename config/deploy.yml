@@ -1,8 +1,8 @@
 # Name of your application. Used to uniquely configure containers.
-service: rails_api_template
+service: tuna_api
 
 # Name of the container image (use your-user/app-name on external registries).
-image: rails_api_template
+image: tuna_api
 
 # Deploy to these servers.
 servers:
@@ -41,7 +41,7 @@ env:
   secret:
     - RAILS_MASTER_KEY
     # Postgres connection URLs (define them in .kamal/secrets). Production uses four databases,
-    # which can all live on the same Postgres server, e.g. postgres://user:pass@host:5432/rails_api_template_production
+    # which can all live on the same Postgres server, e.g. postgres://user:pass@host:5432/tuna_api_production
     # - DATABASE_URL
     # - CACHE_DATABASE_URL
     # - QUEUE_DATABASE_URL
@@ -98,7 +98,7 @@ builder:
 #     port: "127.0.0.1:5432:5432"
 #     env:
 #       clear:
-#         POSTGRES_USER: rails_api_template
+#         POSTGRES_USER: tuna_api
 #       secret:
 #         - POSTGRES_PASSWORD
 #     directories:

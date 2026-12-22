@@ -69,7 +69,7 @@ jobs:
 
     env:
       RAILS_ENV: test
-      TEST_DATABASE_URL: postgres://postgres:password@localhost:5432/api_test
+      TEST_DATABASE_URL: postgres://postgres:password@localhost:5432/tuna_api_test
 
     steps:
       - name: Checkout code
