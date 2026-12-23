@@ -15,6 +15,11 @@ require "rails_helper"
 RSpec.describe Identity, type: :model do
   subject(:identity) { build(:identity) }
 
+  describe "associations" do
+    it { is_expected.to have_one(:credential).dependent(:destroy) }
+  end
+
+
   describe "validations" do
     it { is_expected.to validate_presence_of(:name) }
   end

@@ -15,6 +15,8 @@ class Identity < ApplicationRecord
 
   public_prefix :idty
 
+  has_one :credential, dependent: :destroy
+
   validates :name, presence: true
   validates :active, inclusion: { in: [ true, false ] }
 end
