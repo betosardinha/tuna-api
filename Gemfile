@@ -27,6 +27,9 @@ gem "ocean-api", github: "betosardinha/ocean-api", tag: "v0.1.0"
 # CORS
 gem "rack-cors", "~> 3.0"
 
+# Authentication
+gem "bcrypt", "~> 3.1"
+
 group :development, :test do
   # Debugging
   gem "debug", platforms: %i[ mri windows ], require: "debug/prelude"

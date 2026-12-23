@@ -26,7 +26,7 @@ FactoryBot.define do
     identity
 
     email { Faker::Internet.unique.email }
-    password_digest { Faker::Internet.password }
+    password { Faker::Internet.password }
 
     trait :verified do
       verified_at { Time.current }
