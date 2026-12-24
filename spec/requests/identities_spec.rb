@@ -22,6 +22,7 @@ RSpec.describe "Identities API", type: :request do
           expect(response.parsed_body["data"]).to include(
             "id" => identity.public_id,
             "name" => identity.name,
+            "active" => identity.active
           )
         end
       end
@@ -53,7 +54,10 @@ RSpec.describe "Identities API", type: :request do
         schema "$ref" => "#/components/schemas/identity"
 
         run_test! do
-          expect(response.parsed_body["data"]).to include("name" => params[:name])
+          expect(response.parsed_body["data"]).to include(
+            "name" => params[:name],
+            "active" => false
+          )
         end
       end
 

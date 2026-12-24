@@ -122,9 +122,15 @@ components:
               type: string
               description: Identity name
               nullable: false
+            active:
+              type: boolean
+              description: Whether the identity is active. New identities are inactive
+                until a credential is created
+              nullable: false
           required:
           - id
           - name
+          - active
           additionalProperties: false
       required:
       - id
@@ -151,9 +157,15 @@ components:
                 type: string
                 description: Identity name
                 nullable: false
+              active:
+                type: boolean
+                description: Whether the identity is active. New identities are inactive
+                  until a credential is created
+                nullable: false
             required:
             - id
             - name
+            - active
             additionalProperties: false
       required:
       - type

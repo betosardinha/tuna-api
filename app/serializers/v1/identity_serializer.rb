@@ -2,6 +2,7 @@
 
 module V1
   class IdentitySerializer < Ocean::Api::Serializers::RecordSerializer
-    attributes :name
+    attributes :name,
+      :active
   end
 end

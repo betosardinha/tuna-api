@@ -19,4 +19,8 @@ class Identity < ApplicationRecord
 
   validates :name, presence: true
   validates :active, inclusion: { in: [ true, false ] }
+
+  def activate!
+    update!(active: true)
+  end
 end

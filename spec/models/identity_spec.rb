@@ -29,4 +29,12 @@ RSpec.describe Identity, type: :model do
       expect(create(:identity)).not_to be_active
     end
   end
+
+  describe "#activate!" do
+    subject(:identity) { create(:identity) }
+
+    it "activates the identity" do
+      expect { identity.activate! }.to change { identity.reload.active }.from(false).to(true)
+    end
+  end
 end
