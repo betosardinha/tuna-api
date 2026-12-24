@@ -35,6 +35,16 @@ RSpec.describe Credential, type: :model do
     it { is_expected.to validate_uniqueness_of(:email).ignoring_case_sensitivity }
     it { is_expected.to allow_value("user@example.com").for(:email) }
     it { is_expected.not_to allow_values("user", "user@", "@example.com").for(:email) }
+
+    context "when the identity already has a credential" do
+      let(:existing) { create(:credential) }
+      let(:duplicate) { build(:credential, identity_id: existing.identity.id) }
+
+      before { duplicate.validate }
+
+      it { expect(duplicate).not_to be_valid }
+      it { expect(duplicate.errors).to be_of_kind(:identity_id, :taken) }
+    end
   end
 
   describe "defaults" do

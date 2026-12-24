@@ -10,5 +10,6 @@ Rails.application.routes.draw do
 
   namespace :v1, defaults: { format: :json } do
     resources :identities, only: [ :show, :create ]
+    resources :credentials, only: [ :create ]
   end
 end

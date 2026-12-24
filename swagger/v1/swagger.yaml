@@ -4,6 +4,39 @@ info:
   title: API V1
   version: v1
 paths:
+  "/v1/credentials":
+    post:
+      summary: creates an credential
+      tags:
+      - Credential
+      operationId: createCredential
+      parameters: []
+      responses:
+        '201':
+          description: Create new credential
+        '404':
+          description: Credential with identity not found
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+        '409':
+          description: Credential created concurrently with same email
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+        '422':
+          description: Credential with password too long
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/create_credential"
   "/v1/identities/{id}":
     get:
       summary: retrieves an identity
@@ -180,6 +213,28 @@ components:
           nullable: false
       required:
       - name
+      additionalProperties: false
+    create_credential:
+      type: object
+      properties:
+        identity_id:
+          type: string
+          description: ID of the identity the credential belongs to, prefixed with
+            idty_. Each identity can have only one credential
+          nullable: false
+        email:
+          type: email
+          description: Email used to log in, must be unique
+          nullable: false
+        password:
+          type: password
+          minLength: 8
+          description: Password used to log in, at least 8 characters
+          nullable: false
+      required:
+      - identity_id
+      - email
+      - password
       additionalProperties: false
   securitySchemes:
     bearer_auth:
