@@ -1,9 +1,9 @@
 GIT
   remote: https://github.com/betosardinha/ocean-api.git
-  revision: 4498f3c3c115cf9fcd6d57c847c32db2fdd8d1e9
-  tag: v0.1.0
+  revision: ad33436cc4a8cdfd6503f8729bb44f76d417e4ec
+  tag: v0.2.0
   specs:
-    ocean-api (0.1.0)
+    ocean-api (0.2.0)
       actionpack (~> 8.1)
       active_model_serializers (~> 0.10.16)
       activemodel (~> 8.1)
@@ -493,7 +493,7 @@ CHECKSUMS
   nio4r (2.7.5) sha256=6c90168e48fb5f8e768419c93abb94ba2b892a1d0602cb06eef16d8b7df1dca1
   nokogiri (1.19.7-aarch64-linux-gnu) sha256=8f5e15d299602456406e1f03a9f3456cceb33a0722811e818d2ee2214eb4c84a
   nokogiri (1.19.7-x86_64-linux-gnu) sha256=25865ccb462f714e712fdf8906fde07849cb6704a808e3d629d75baa5af5dd3b
-  ocean-api (0.1.0)
+  ocean-api (0.2.0)
   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
   parallel (2.3.0) sha256=f75a3e904101ce6a1ccb6b8dc800cbafd42166d83330192438dcf29395167a6f
   parser (3.3.14.0) sha256=62f8f76af7b919425ee2d811880e9dcb8011ab40bfd59970dfb583141697e58f
