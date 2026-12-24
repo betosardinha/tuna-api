@@ -16,7 +16,7 @@ gem "kamal", "~> 2.12", require: false
 # Server
 gem "puma", "~> 8.0"
 gem "bootsnap", "~> 1.26", require: false
-gem "thruster", "~> 0.1.27", require: false
+gem "thruster", "~> 0.1.29", require: false
 
 # Serialization
 gem "active_model_serializers", "~> 0.10.16"
