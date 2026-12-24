@@ -19,13 +19,8 @@ RSpec.configure do |config|
       },
       paths: {},
       components: {
-        # Response bodies, used in specs with `schema "$ref" => "#/components/schemas/error"`.
-        # Register resources here too, e.g.
-        #   user: Ocean::Api::Schemas::RecordSchema.build(UserSchema.new),
-        #   users: Ocean::Api::Schemas::ListSchema.build(UserSchema.new),
-        schemas: {
-          error: Ocean::Api::Schemas::ErrorSchema.new.schema
-        },
+        # Registered in spec/schemas/v1/components.rb.
+        schemas: Schemas::V1::Components.schemas,
         # Use in specs with `security [ bearer_auth: [] ]` and `let(:Authorization) { "Bearer #{token}" }`.
         # rswag only sends the Authorization header for schemes defined here.
         securitySchemes: {

@@ -3,7 +3,57 @@ openapi: 3.0.1
 info:
   title: API V1
   version: v1
-paths: {}
+paths:
+  "/v1/identities/{id}":
+    get:
+      summary: retrieves an identity
+      tags:
+      - Identity
+      operationId: getIdentity
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Valid identity
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/identity"
+        '404':
+          description: Identity not found
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+  "/v1/identities":
+    post:
+      summary: creates an identity
+      tags:
+      - Identity
+      operationId: createIdentity
+      parameters: []
+      responses:
+        '201':
+          description: Create new user
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/identity"
+        '422':
+          description: User without name
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/create_identity"
 components:
   schemas:
     error:
@@ -53,6 +103,71 @@ components:
       - code
       - message
       - errors
+      additionalProperties: false
+    identity:
+      type: object
+      properties:
+        id:
+          type: string
+        type:
+          type: string
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              description: Identifier of the identity, prefixed with idty_
+              nullable: false
+            name:
+              type: string
+              description: Identity name
+              nullable: false
+          required:
+          - id
+          - name
+          additionalProperties: false
+      required:
+      - id
+      - type
+      - data
+      additionalProperties: false
+    identities:
+      type: object
+      properties:
+        type:
+          type: string
+          enum:
+          - list
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                description: Identifier of the identity, prefixed with idty_
+                nullable: false
+              name:
+                type: string
+                description: Identity name
+                nullable: false
+            required:
+            - id
+            - name
+            additionalProperties: false
+      required:
+      - type
+      - data
+      additionalProperties: false
+    create_identity:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the new identity
+          nullable: false
+      required:
+      - name
       additionalProperties: false
   securitySchemes:
     bearer_auth:
