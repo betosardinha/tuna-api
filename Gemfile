@@ -22,7 +22,7 @@ gem "thruster", "~> 0.1.27", require: false
 gem "active_model_serializers", "~> 0.10.16"
 
 # API conventions: public IDs, response envelope, params objects, services, JSON errors
-gem "ocean-api", github: "betosardinha/ocean-api", tag: "v0.2.0"
+gem "ocean-api", github: "betosardinha/ocean-api", tag: "v0.3.0"
 
 # CORS
 gem "rack-cors", "~> 3.0"
