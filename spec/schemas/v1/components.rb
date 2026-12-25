@@ -13,12 +13,11 @@ module Schemas
         {
           error: Ocean::Api::Schemas::ErrorSchema.schema,
 
-          identity: Ocean::Api::Schemas::RecordSchema.schema(IdentitySchema),
-          identities: Ocean::Api::Schemas::ListSchema.schema(IdentitySchema),
-          create_identity: CreateIdentitySchema.schema,
-          register_identity: RegisterIdentitySchema.schema,
+          identity: Ocean::Api::Schemas::RecordSchema.schema(Identities::RecordSchema),
+          identity_create: Identities::CreateSchema.schema,
+          identity_register: Identities::RegisterSchema.schema,
 
-          create_credential: CreateCredentialSchema.schema
+          credential_create: Credentials::CreateSchema.schema
         }
       end
     end

@@ -10,7 +10,7 @@ RSpec.describe "Credentials API", type: :request do
       consumes "application/json"
       produces "application/json"
 
-      parameter name: :params, in: :body, schema: { "$ref" => "#/components/schemas/create_credential" }
+      parameter name: :params, in: :body, schema: { "$ref" => "#/components/schemas/credential_create" }
 
       let(:identity) { create(:identity) }
       let(:params) do

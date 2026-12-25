@@ -46,7 +46,7 @@ RSpec.describe "Identities API", type: :request do
       consumes "application/json"
       produces "application/json"
 
-      parameter name: :params, in: :body, schema: { "$ref" => "#/components/schemas/create_identity" }
+      parameter name: :params, in: :body, schema: { "$ref" => "#/components/schemas/identity_create" }
 
       let(:params) { { name: "John Doe" } }
 
@@ -83,7 +83,7 @@ RSpec.describe "Identities API", type: :request do
       consumes "application/json"
       produces "application/json"
 
-      parameter name: :params, in: :body, schema: { "$ref" => "#/components/schemas/register_identity" }
+      parameter name: :params, in: :body, schema: { "$ref" => "#/components/schemas/identity_register" }
 
       let(:params) do
         {

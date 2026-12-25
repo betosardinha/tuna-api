@@ -36,7 +36,7 @@ paths:
         content:
           application/json:
             schema:
-              "$ref": "#/components/schemas/create_credential"
+              "$ref": "#/components/schemas/credential_create"
   "/v1/identities/{id}":
     get:
       summary: retrieves an identity
@@ -86,7 +86,7 @@ paths:
         content:
           application/json:
             schema:
-              "$ref": "#/components/schemas/create_identity"
+              "$ref": "#/components/schemas/identity_create"
   "/v1/identities/register":
     post:
       summary: creates an identity and its credential
@@ -117,7 +117,7 @@ paths:
         content:
           application/json:
             schema:
-              "$ref": "#/components/schemas/register_identity"
+              "$ref": "#/components/schemas/identity_register"
 components:
   schemas:
     error:
@@ -201,41 +201,7 @@ components:
       - type
       - data
       additionalProperties: false
-    identities:
-      type: object
-      properties:
-        type:
-          type: string
-          enum:
-          - list
-        data:
-          type: array
-          items:
-            type: object
-            properties:
-              id:
-                type: string
-                description: Identifier of the identity, prefixed with idty_
-                nullable: false
-              name:
-                type: string
-                description: Identity name
-                nullable: false
-              active:
-                type: boolean
-                description: Whether the identity is active. New identities are inactive
-                  until a credential is created
-                nullable: false
-            required:
-            - id
-            - name
-            - active
-            additionalProperties: false
-      required:
-      - type
-      - data
-      additionalProperties: false
-    create_identity:
+    identity_create:
       type: object
       properties:
         name:
@@ -245,7 +211,7 @@ components:
       required:
       - name
       additionalProperties: false
-    register_identity:
+    identity_register:
       type: object
       properties:
         identity:
@@ -267,7 +233,7 @@ components:
               description: Email used to log in, must be unique
               nullable: false
             password:
-              type: strinng
+              type: string
               format: password
               minLength: 8
               description: Password used to log in, at least 8 characters
@@ -280,7 +246,7 @@ components:
       - identity
       - credential
       additionalProperties: false
-    create_credential:
+    credential_create:
       type: object
       properties:
         identity_id:
@@ -294,7 +260,7 @@ components:
           description: Email used to log in, must be unique
           nullable: false
         password:
-          type: strinng
+          type: string
           format: password
           minLength: 8
           description: Password used to log in, at least 8 characters

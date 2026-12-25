@@ -9,7 +9,7 @@ module V1
     end
 
     def create
-      create_identity_params = V1::CreateIdentityParameters.build!(params)
+      create_identity_params = V1::Identities::CreateParameters.build!(params)
 
       identity = V1::CreateIdentity.perform(name: create_identity_params.name)
 
@@ -17,7 +17,7 @@ module V1
     end
 
     def register
-      register_identity_params = V1::RegisterIdentityParameters.build!(params)
+      register_identity_params = V1::Identities::RegisterParameters.build!(params)
 
       identity = V1::RegisterIdentity.perform(
         name: register_identity_params.identity.name,
