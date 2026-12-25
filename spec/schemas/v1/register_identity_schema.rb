@@ -15,7 +15,7 @@ module Schemas
       def properties
         {
           identity: CreateIdentitySchema.schema,
-          credential: CredentialInputSchema.schema
+          credential: InputCredentialSchema.schema
         }
       end
     end

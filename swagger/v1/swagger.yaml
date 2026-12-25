@@ -248,12 +248,37 @@ components:
     register_identity:
       type: object
       properties:
-        name:
-          type: string
-          description: Name of the new identity
-          nullable: false
+        identity:
+          type: object
+          properties:
+            name:
+              type: string
+              description: Name of the new identity
+              nullable: false
+          required:
+          - name
+          additionalProperties: false
+        credential:
+          type: object
+          properties:
+            email:
+              type: string
+              format: email
+              description: Email used to log in, must be unique
+              nullable: false
+            password:
+              type: strinng
+              format: password
+              minLength: 8
+              description: Password used to log in, at least 8 characters
+              nullable: false
+          required:
+          - email
+          - password
+          additionalProperties: false
       required:
-      - name
+      - identity
+      - credential
       additionalProperties: false
     create_credential:
       type: object
