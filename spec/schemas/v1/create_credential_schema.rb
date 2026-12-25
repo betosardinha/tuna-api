@@ -7,7 +7,7 @@ module Schemas
         {
           type: "object",
           properties: properties,
-          required: %w[identity_id email password],
+          required: [ "identity_id", *InputCredentialSchema.schema[:required] ],
           additionalProperties: false
         }
       end
@@ -15,8 +15,7 @@ module Schemas
       def properties
         {
           identity_id: { type: "string", description: "ID of the identity the credential belongs to, prefixed with idty_. Each identity can have only one credential", nullable: false },
-          email: { type: "email", description: "Email used to log in, must be unique", nullable: false },
-          password: { type: "password", minLength: 8, description: "Password used to log in, at least 8 characters", nullable: false }
+          **InputCredentialSchema.new.properties
         }
       end
     end

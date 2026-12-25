@@ -9,7 +9,12 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   namespace :v1, defaults: { format: :json } do
-    resources :identities, only: [ :show, :create ]
+    resources :identities, only: [ :show, :create ] do
+      collection do
+        post :register
+      end
+    end
+
     resources :credentials, only: [ :create ]
   end
 end

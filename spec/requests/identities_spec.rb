@@ -48,9 +48,9 @@ RSpec.describe "Identities API", type: :request do
 
       parameter name: :params, in: :body, schema: { "$ref" => "#/components/schemas/create_identity" }
 
-      let(:params) { { name: "Test User" } }
+      let(:params) { { name: "John Doe" } }
 
-      response "201", "Create new user" do
+      response "201", "Create new identity" do
         schema "$ref" => "#/components/schemas/identity"
 
         run_test! do
@@ -61,7 +61,7 @@ RSpec.describe "Identities API", type: :request do
         end
       end
 
-      response "422", "User without name" do
+      response "422", "Identity without name" do
         schema "$ref" => "#/components/schemas/error"
 
         let(:params) { super().merge(name: nil) }
@@ -70,6 +70,131 @@ RSpec.describe "Identities API", type: :request do
           expect(response.parsed_body).to include(
             "code" => "validation_failed",
             "errors" => [ hash_including("attribute" => "name", "code" => "blank") ]
+          )
+        end
+      end
+    end
+  end
+
+  path "/v1/identities/register" do
+    post "creates an identity and its credential" do
+      tags "Identity"
+      operationId "registerIdentity"
+      consumes "application/json"
+      produces "application/json"
+
+      parameter name: :params, in: :body, schema: { "$ref" => "#/components/schemas/register_identity" }
+
+      let(:params) do
+        {
+          identity: {
+            name: "John Doe"
+          },
+          credential: {
+            email: "johndoe@test.com",
+            password: "password123"
+          }
+        }
+      end
+
+      response "201", "Create new identity" do
+        schema "$ref" => "#/components/schemas/identity"
+
+        run_test! do
+          expect(response.parsed_body["data"]).to include(
+            "name" => params[:identity][:name],
+            "active" => true
+          )
+        end
+      end
+
+      response "409", "Credential created concurrently with same email" do
+        schema "$ref" => "#/components/schemas/error"
+
+        before do
+          allow(V1::CreateCredential).to receive(:perform).and_raise(ActiveRecord::RecordNotUnique)
+        end
+
+        run_test! do
+          expect(response.parsed_body["code"]).to eq("conflict")
+        end
+      end
+
+      response "422", "Identity without name" do
+        schema "$ref" => "#/components/schemas/error"
+
+        let(:params) { super().deep_merge(identity: { name: nil }) }
+
+        run_test! do
+          expect(response.parsed_body).to include(
+            "code" => "validation_failed",
+            "errors" => [ hash_including("attribute" => "identity.name", "code" => "blank") ]
+          )
+        end
+      end
+
+      response "422", "Credential without email" do
+        schema "$ref" => "#/components/schemas/error"
+
+        let(:params) { super().deep_merge(credential: { email: nil }) }
+
+        run_test! do
+          expect(response.parsed_body).to include(
+            "code" => "validation_failed",
+            "errors" => [ hash_including("attribute" => "credential.email", "code" => "blank") ]
+          )
+        end
+      end
+
+      response "422", "Credential without password" do
+        schema "$ref" => "#/components/schemas/error"
+
+        let(:params) { super().deep_merge(credential: { password: nil }) }
+
+        run_test! do
+          expect(response.parsed_body).to include(
+            "code" => "validation_failed",
+            "errors" => [ hash_including("attribute" => "credential.password", "code" => "blank") ]
+          )
+        end
+      end
+
+      response "422", "Credential with invalid email" do
+        schema "$ref" => "#/components/schemas/error"
+
+        let(:params) { super().deep_merge(credential: { email: "test" }) }
+
+        run_test! do
+          expect(response.parsed_body).to include(
+            "code" => "validation_failed",
+            "errors" => [ hash_including("attribute" => "credential.email", "code" => "invalid") ]
+          )
+        end
+      end
+
+      response "422", "Credential with already used email" do
+        schema "$ref" => "#/components/schemas/error"
+
+        let!(:credential) { create(:credential) }
+        let(:params) { super().deep_merge(credential: { email: credential.email }) }
+
+        run_test! do
+          expect(response.parsed_body).to include(
+            "code" => "validation_failed",
+            "errors" => [ hash_including("attribute" => "credential.email", "code" => "taken") ]
+          )
+        end
+      end
+
+      response "422", "Credential with password too long" do
+        schema "$ref" => "#/components/schemas/error"
+
+        let(:params) { super().deep_merge(credential: { password: "a" * 100 }) }
+
+        run_test! do
+          expect(response.parsed_body).to include(
+            "code" => "validation_failed",
+            "errors" => [ hash_including("attribute" => "password", "code" => "password_too_long") ]
           )
         end
       end

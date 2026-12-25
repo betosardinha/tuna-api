@@ -15,5 +15,17 @@ module V1
 
       render status: :created, json: identity, serializer: V1::IdentitySerializer
     end
+
+    def register
+      register_identity_params = V1::RegisterIdentityParameters.build!(params)
+
+      identity = V1::RegisterIdentity.perform(
+        name: register_identity_params.identity.name,
+        email: register_identity_params.credential.email,
+        password: register_identity_params.credential.password
+      )
+
+      render status: :created, json: identity, serializer: V1::IdentitySerializer
+    end
   end
 end

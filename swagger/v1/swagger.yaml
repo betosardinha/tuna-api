@@ -71,13 +71,13 @@ paths:
       parameters: []
       responses:
         '201':
-          description: Create new user
+          description: Create new identity
           content:
             application/json:
               schema:
                 "$ref": "#/components/schemas/identity"
         '422':
-          description: User without name
+          description: Identity without name
           content:
             application/json:
               schema:
@@ -87,6 +87,37 @@ paths:
           application/json:
             schema:
               "$ref": "#/components/schemas/create_identity"
+  "/v1/identities/register":
+    post:
+      summary: creates an identity and its credential
+      tags:
+      - Identity
+      operationId: registerIdentity
+      parameters: []
+      responses:
+        '201':
+          description: Create new identity
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/identity"
+        '409':
+          description: Credential created concurrently with same email
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+        '422':
+          description: Credential with password too long
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/error"
+      requestBody:
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/register_identity"
 components:
   schemas:
     error:
@@ -214,6 +245,16 @@ components:
       required:
       - name
       additionalProperties: false
+    register_identity:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Name of the new identity
+          nullable: false
+      required:
+      - name
+      additionalProperties: false
     create_credential:
       type: object
       properties:
@@ -223,11 +264,13 @@ components:
             idty_. Each identity can have only one credential
           nullable: false
         email:
-          type: email
+          type: string
+          format: email
           description: Email used to log in, must be unique
           nullable: false
         password:
-          type: password
+          type: strinng
+          format: password
           minLength: 8
           description: Password used to log in, at least 8 characters
           nullable: false

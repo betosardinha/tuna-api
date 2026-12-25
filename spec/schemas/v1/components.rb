@@ -16,6 +16,7 @@ module Schemas
           identity: Ocean::Api::Schemas::RecordSchema.schema(IdentitySchema),
           identities: Ocean::Api::Schemas::ListSchema.schema(IdentitySchema),
           create_identity: CreateIdentitySchema.schema,
+          register_identity: CreateIdentitySchema.schema,
 
           create_credential: CreateCredentialSchema.schema
         }
