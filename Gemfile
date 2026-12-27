@@ -11,7 +11,7 @@ gem "solid_cache", "~> 1.0"
 gem "solid_queue", "~> 1.7"
 
 # Deployment
-gem "kamal", "~> 2.12", require: false
+gem "kamal", "~> 2.13", require: false
 
 # Server
 gem "puma", "~> 8.0"
